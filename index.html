@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07040b">
+  <title>made by arvi k papa for arvi ki mummy</title>
+  <meta name="description" content="made by arvi k papa for arvi ki mummy — press Enter and watch the portrait form.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- Ambient backdrop -->
+    <div class="backdrop" aria-hidden="true">
+      <i class="aurora aurora--a"></i>
+      <i class="aurora aurora--b"></i>
+    </div>
+
+    <!-- WebGL stage -->
+    <canvas id="gl" aria-hidden="true"></canvas>
+
+    <!-- Composer / landing -->
+    <main class="composer" id="composer">
+      <header class="landing-head">
+        <a class="brand" href="#" id="brandLink" aria-label="shabd — home">shabd<span class="brand-dot">.</span></a>
+      </header>
+
+      <section class="hero">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> TYPE IT · PRESS ENTER</p>
+        <h1 class="hero-title">made by arvi k papa<br><em>for arvi ki mummy</em></h1>
+
+        <form class="card" id="composerForm" novalidate autocomplete="off">
+          <div class="card-field">
+            <div class="field-head">
+              <label for="wordsInput">YOUR WORDS</label>
+              <span class="char-count" id="charCount">20 / 40</span>
+            </div>
+            <input class="words-input" id="wordsInput" name="words" type="text" maxlength="40" value="" placeholder="Type something..." spellcheck="false" autocomplete="off" autocapitalize="off" enterkeyhint="go" aria-describedby="wordsHint">
+            <p class="sr-only" id="wordsHint">Type up to 40 characters and press Enter</p>
+          </div>
+
+          <p class="form-error" id="formError" role="alert" aria-live="assertive"></p>
+
+          <button class="btn-create" id="createBtn" type="submit">
+            <span class="btn-label" id="createLabel">Make the portrait</span>
+            <span class="btn-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+
+        </form>
+      </section>
+
+      <footer class="landing-foot">A love letter, written ten thousand times.</footer>
+    </main>
+
+    <!-- Stage controls -->
+    <section class="stage-ui" id="stageUi" aria-hidden="true" aria-label="Portrait controls">
+      <header class="stage-head">
+        <span class="brand brand--sm">shabd<span class="brand-dot">.</span></span>
+        <div class="stage-actions">
+          <button class="chip" id="replayBtn" type="button" title="Replay animation" aria-label="Replay animation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 2.8-6.5"/><path d="M3 4v5h5"/></svg>
+            <span>Replay</span>
+          </button>
+          <button class="chip" id="downloadBtn" type="button" title="Save portrait as PNG" aria-label="Save portrait as PNG">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5 4.5-4.5"/><path d="M5 20h14"/></svg>
+            <span>Save PNG</span>
+          </button>
+        </div>
+      </header>
+
+      <footer class="stage-foot">
+        <div class="stage-caption">
+          <p class="stage-hint" id="stageHint">zoom karke dekh betu</p>
+        </div>
+      </footer>
+    </section>
+
+    <div class="sr-only" id="srStatus" role="status" aria-live="polite"></div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This little love letter needs JavaScript enabled to come alive.</div>
+  </noscript>
+
+  <script src="assets/vendor/three.min.js" defer></script>
+  <script src="assets/js/scene.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
